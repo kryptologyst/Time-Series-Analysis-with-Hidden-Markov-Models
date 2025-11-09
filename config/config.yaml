@@ -1,0 +1,54 @@
+# Configuration for Time Series Analysis Project
+
+# Data generation parameters
+data:
+  n_samples: 1000
+  n_features: 1
+  noise_level: 0.1
+  trend_strength: 0.02
+  seasonality_period: 12
+  seasonality_strength: 0.5
+
+# Model parameters
+models:
+  hmm:
+    n_components: 2
+    covariance_type: "diag"
+    n_iter: 100
+  
+  arima:
+    order: [1, 1, 1]
+    seasonal_order: [1, 1, 1, 12]
+  
+  prophet:
+    yearly_seasonality: true
+    weekly_seasonality: true
+    daily_seasonality: false
+  
+  lstm:
+    sequence_length: 50
+    hidden_size: 64
+    num_layers: 2
+    dropout: 0.2
+    epochs: 100
+    batch_size: 32
+
+# Visualization settings
+visualization:
+  figure_size: [12, 8]
+  dpi: 100
+  style: "seaborn-v0_8"
+  color_palette: "husl"
+
+# Logging configuration
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/time_series_analysis.log"
+
+# Paths
+paths:
+  data_dir: "data"
+  models_dir: "models"
+  logs_dir: "logs"
+  results_dir: "results"
